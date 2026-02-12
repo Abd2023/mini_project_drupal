@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Template to render a view as a Main Banner slider.
+ *
+ * Available variables:
+ * - items: Array of slider items processed in preprocess function.
+ */
+#}
+<div class="main-banner">
+  <div class="owl-carousel owl-banner">
+    {% for item in items %}
+      <div class="item item-{{ loop.index }}" {% if item.image_url %}style="background-image: url({{ item.image_url }})"{% endif %}>
+        <div class="header-text">
+          {% if item.category %}
+            <span class="category">{{ item.category|raw }}</span>
+          {% endif %}
+          <h2>{{ item.title }}</h2>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

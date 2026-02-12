@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Villa Agency module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function villa_agency_theme($existing, $type, $theme, $path) {
+  return [
+    'views_style_villa_agency_main_banner' => [
+      'variables' => ['view' => NULL, 'rows' => NULL, 'options' => NULL],
+      'template' => 'views-style-villa-agency-main-banner',
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for the Villa Agency Main Banner style template.
+ */
+function template_preprocess_views_style_villa_agency_main_banner(&$variables) {
+  $view = $variables['view'];
+  $variables['items'] = [];
+
+  foreach ($view->result as $key => $row) {
+    if (!isset($row->_entity)) {
+      continue;
+    }
+    /** @var \Drupal\node\NodeInterface $entity */
+    $entity = $row->_entity;
+
+    // Default values
+    $image_url = '';
+    $title = $entity->label();
+    // Use body for category (Location)
+    $category = '';
+
+    // Check for image
+    if ($entity->hasField('field_image_slider') && !$entity->get('field_image_slider')->isEmpty()) {
+      $file = $entity->get('field_image_slider')->entity;
+      if ($file) {
+        $image_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+      }
+    }
+
+    if ($entity->hasField('body') && !$entity->get('body')->isEmpty()) {
+      $category = $entity->get('body')->value;
+    }
+
+    $variables['items'][] = [
+      'title' => $title,
+      'category' => $category,
+      'image_url' => $image_url,
+      'index' => $key + 1,
+    ];
+  }
+}

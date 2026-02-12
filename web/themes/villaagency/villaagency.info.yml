@@ -1,0 +1,21 @@
+name: VillaAgency
+type: theme
+base theme: stark
+description: A flexible theme with a responsive, mobile-first layout.
+package: yes
+core_version_requirement: ^10 || ^11
+libraries:
+  - villaagency/global
+regions:
+  subheader: 'Sub Header'
+  header: 'Header'
+  main_banner: 'Main Banner'
+  featured_section: 'Featured Section'
+  video_section: 'Video Section'
+  video_content: 'Video Content'
+  fun_facts: 'Fun Facts'
+  best_deal: 'Best Deal'
+  properties_section: 'Properties Section'
+  contact_section: 'Contact Section'
+  content: 'Content'
+  footer: 'Footer'

@@ -1,0 +1,67 @@
+{#
+/**
+ * @file
+ * Theme override to display a node of type 'featured_property' in Teaser view mode.
+ */
+#}
+<div class="featured section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="left-image">
+          {# Featured Image #}
+          {{ content.field_featured_image }}
+          {# Featured Icon - Wrapped in simplified structure or just the image #}
+          <a href="#"><img src="{{ file_url(node.field_featured_icon.entity.fileuri) }}" alt="" style="max-width: 60px; padding: 0px;"></a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="section-heading">
+          <h6>| Featured</h6>
+          <h2>{{ label }}</h2>
+        </div>
+        <div class="accordion" id="accordionExample">
+          {% for item in node.field_related_faqs %}
+            {% set faq = item.entity %}
+            {% set index = loop.index %}
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading{{ index }}">
+                <button class="accordion-button {% if index > 1 %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ index }}" aria-expanded="{% if index == 1 %}true{% else %}false{% endif %}" aria-controls="collapse{{ index }}">
+                  {{ faq.label }}
+                </button>
+              </h2>
+              <div id="collapse{{ index }}" class="accordion-collapse collapse {% if index == 1 %}show{% endif %}" aria-labelledby="heading{{ index }}" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  {{ faq.body.value|raw }}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="info-table">
+          <ul>
+            <li>
+              {# Using static icons from theme for now as per design, or use field_icon if we wanted dynamic info icons. Design implies specific icons for specific metrics. #}
+              <img src="/themes/villaagency/assets/images/info-icon-01.png" alt="" style="max-width: 52px;">
+              <h4>{{ node.field_total_flat_space.value }}<br><span>Total Flat Space</span></h4>
+            </li>
+            <li>
+              <img src="/themes/villaagency/assets/images/info-icon-02.png" alt="" style="max-width: 52px;">
+              <h4>{{ node.field_contract_ready.value }}<br><span>Contract Ready</span></h4>
+            </li>
+            <li>
+              <img src="/themes/villaagency/assets/images/info-icon-03.png" alt="" style="max-width: 52px;">
+              <h4>{{ node.field_payment_process.value }}<br><span>Payment Process</span></h4>
+            </li>
+            <li>
+              <img src="/themes/villaagency/assets/images/info-icon-04.png" alt="" style="max-width: 52px;">
+              <h4>{{ node.field_safety_control.value }}<br><span>Safety Control</span></h4>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+# Vendor dizini - composer install ile yüklenecek
+/vendor/
+
+# Drupal core ve contrib modüller - composer install ile yüklenecek
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal ayar dosyaları (hassas bilgiler içerebilir)
+/web/sites/*/settings.local.php
+/web/sites/*/services.yml
+
+# Dosya yüklemeleri
+/web/sites/*/files/
+
+# SQLite veritabanı dosyaları
+*.sqlite
+*.sqlite3
+
+# DDEV yerel dosyalar (config.yaml HARİÇ - projeyi çalıştırmak için gerekli)
+/.ddev/.ddev-docker-compose-*
+/.ddev/db_snapshots/
+/.ddev/.homeadditions/
+/.ddev/.webimageBuild/
+/.ddev/.dbimageBuild/
+
+# IDE ve editör dosyaları
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# PHP hata logları
+php_errors.log
+
+# Node.js (tema geliştirme için)
+node_modules/
+
+# Geçici dosyalar
+/tmp/
+*.tmp
+*.bak
